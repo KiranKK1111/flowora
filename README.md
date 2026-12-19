@@ -46,6 +46,19 @@ Built with Tauri 2, React, TypeScript and CodeMirror 6. Everything works offline
   </tr>
 </table>
 
+## Install
+
+Download `FlowOra_<version>_x64-setup.exe` from the [Releases](https://github.com/KiranKK1111/flowora/releases) page and run it.
+
+<img src="docs/screenshots/installer.png" alt="The FlowOra installer's welcome page" width="480">
+
+- Installs for the current user, so no administrator rights are needed.
+- Adds FlowOra to the Start menu and registers `.prismnote` files, so they open with a double-click.
+- Installs the Microsoft WebView2 runtime if the PC does not have it yet (Windows 11 and most Windows 10 PCs already do).
+- Uninstall from **Settings > Apps**, like any other program.
+
+The installer is not code-signed yet, so Windows SmartScreen may say it "protected your PC". Choose **More info**, then **Run anyway**.
+
 ## Requirements
 
 - Windows 10 or 11 with the WebView2 runtime (included in Windows 11)
@@ -61,6 +74,8 @@ npm run app:build    # build the app and the installer
 ```
 
 The installer is written to `src-tauri/target/release/bundle/nsis/`. It installs per user, registers `.prismnote` as a FlowOra file type and adds a Start menu entry. Double-clicking a `.prismnote` file opens it; if FlowOra is already running, the file opens in that window.
+
+The installer's artwork lives in `src-tauri/installer/` and is drawn by `scripts/installer-art.html`. After changing the design, run `python scripts/make-installer-art.py` to render the bitmaps again.
 
 On machines with little free memory, cap the number of parallel Rust compile jobs: `$env:CARGO_BUILD_JOBS = '4'`.
 

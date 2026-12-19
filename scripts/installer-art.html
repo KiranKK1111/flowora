@@ -1,0 +1,166 @@
+<!doctype html>
+<!--
+  Draws the installer artwork. Opened by scripts/make-installer-art.py, which
+  calls window.render(...) and saves the returned bitmaps. The installer shows
+  them on its Welcome/Finish pages (sidebar) and on the other pages (header).
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Instrument Sans';
+        font-weight: 400 700;
+        src: url('../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2') format('woff2');
+      }
+      body {
+        margin: 0;
+        background: #888;
+        font-family: 'Instrument Sans';
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      const HUES = { notes: '#f4b860', code: '#5cc8e8', board: '#a995ff' };
+
+      /** The FlowOra mark's three strands, in its own 512-unit space. `reach` extends them past the tile. */
+      function strands(ctx, width, reach = 400, glow = 0) {
+        const paths = [
+          [HUES.notes, (c) => { c.moveTo(112, 256); c.bezierCurveTo(220, 256, 250, 140, 400, 140); c.lineTo(reach, 140); }],
+          [HUES.code, (c) => { c.moveTo(112, 256); c.lineTo(reach, 256); }],
+          [HUES.board, (c) => { c.moveTo(112, 256); c.bezierCurveTo(220, 256, 250, 372, 400, 372); c.lineTo(reach, 372); }],
+        ];
+        ctx.lineCap = 'round';
+        for (const [color, draw] of paths) {
+          ctx.save();
+          if (glow) {
+            ctx.shadowColor = color;
+            ctx.shadowBlur = glow;
+          }
+          ctx.beginPath();
+          draw(ctx);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      /** The app icon: a graphite tile with the strands and a light node. */
+      function mark(ctx, x, y, size) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(size / 512, size / 512);
+        const tile = ctx.createLinearGradient(0, 16, 0, 496);
+        tile.addColorStop(0, '#262b35');
+        tile.addColorStop(1, '#15171c');
+        ctx.beginPath();
+        ctx.roundRect(16, 16, 480, 480, 116);
+        ctx.fillStyle = tile;
+        ctx.fill();
+        strands(ctx, 46);
+        ctx.beginPath();
+        ctx.arc(112, 256, 34, 0, Math.PI * 2);
+        ctx.fillStyle = '#f3f4f7';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      /** Welcome / Finish page: 164 x 314. The mark grows into a supergraphic that runs off the edge. */
+      function sidebar(ctx) {
+        const bg = ctx.createLinearGradient(0, 0, 0, 314);
+        bg.addColorStop(0, '#20242c');
+        bg.addColorStop(1, '#111317');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 164, 314);
+
+        // Fine dot grid, as on the board canvas.
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
+        for (let gx = 10; gx < 164; gx += 12) for (let gy = 112; gy < 314; gy += 12) ctx.fillRect(gx, gy, 1, 1);
+
+        // The mark, grown into a supergraphic that flows off the right edge.
+        ctx.save();
+        ctx.translate(-30, 112);
+        ctx.scale(0.5, 0.5);
+        strands(ctx, 24, 520, 22 / ctx.getTransform().a);
+        ctx.beginPath();
+        ctx.arc(112, 256, 21, 0, Math.PI * 2);
+        ctx.fillStyle = '#f3f4f7';
+        ctx.shadowColor = 'rgba(255, 255, 255, 0.35)';
+        ctx.shadowBlur = 14;
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = '#f3f4f7';
+        ctx.font = '650 23px "Instrument Sans"';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText('FlowOra', 18, 50);
+        ctx.fillStyle = '#9aa2b1';
+        ctx.font = '500 11.5px "Instrument Sans"';
+        ctx.fillText('Notes, code and boards', 18, 70);
+        ctx.fillText('in one workspace.', 18, 85);
+      }
+
+      /** Inner pages: 150 x 57 on the header's white band. */
+      function header(ctx) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, 150, 57);
+        mark(ctx, 12, 12.5, 32);
+        ctx.fillStyle = '#1b1f27';
+        ctx.font = '650 17px "Instrument Sans"';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('FlowOra', 52, 29.5);
+      }
+
+      /** 24-bit, bottom-up Windows bitmap: the only kind the installer can show. */
+      function toBmp(canvas) {
+        const { width: w, height: h } = canvas;
+        const pixels = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+        const row = Math.ceil((w * 3) / 4) * 4;
+        const bytes = new Uint8Array(54 + row * h);
+        const view = new DataView(bytes.buffer);
+        bytes[0] = 0x42; // B
+        bytes[1] = 0x4d; // M
+        view.setUint32(2, bytes.length, true);
+        view.setUint32(10, 54, true);
+        view.setUint32(14, 40, true);
+        view.setInt32(18, w, true);
+        view.setInt32(22, h, true);
+        view.setUint16(26, 1, true);
+        view.setUint16(28, 24, true);
+        view.setUint32(34, row * h, true);
+        view.setInt32(38, 3780, true); // 96 dpi
+        view.setInt32(42, 3780, true);
+        for (let y = 0; y < h; y++) {
+          const out = 54 + (h - 1 - y) * row;
+          for (let x = 0; x < w; x++) {
+            const i = (y * w + x) * 4;
+            bytes[out + x * 3] = pixels[i + 2];
+            bytes[out + x * 3 + 1] = pixels[i + 1];
+            bytes[out + x * 3 + 2] = pixels[i];
+          }
+        }
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+        return btoa(binary);
+      }
+
+      const ART = { sidebar: [164, 314, sidebar], header: [150, 57, header] };
+
+      /** Draws one piece at `scale` times its nominal size. Returns a BMP and a PNG preview. */
+      window.render = async (name, scale) => {
+        await document.fonts.load('650 20px "Instrument Sans"');
+        const [w, h, draw] = ART[name];
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(w * scale);
+        canvas.height = Math.round(h * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scale, scale);
+        draw(ctx);
+        document.body.append(canvas);
+        return { bmp: toBmp(canvas), png: canvas.toDataURL('image/png').split(',')[1] };
+      };
+    </script>
+  </body>
+</html>

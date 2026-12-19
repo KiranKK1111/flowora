@@ -6,3 +6,4 @@ src-tauri/gen
 .DS_Store
 e2e/.tmp
 __pycache__
+src-tauri/installer/*-preview.png

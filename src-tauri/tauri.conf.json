@@ -32,11 +32,13 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": [
+      "nsis"
+    ],
     "category": "Productivity",
     "shortDescription": "Notes, code and visual boards in one workspace.",
     "longDescription": "FlowOra is a lightweight desktop workspace that combines a notepad, a language-aware code editor and an interactive diagramming board.",
-    "copyright": "© 2026 FlowOra",
+    "copyright": "Copyright © 2026 KiranKK1111",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -46,7 +48,9 @@
     ],
     "fileAssociations": [
       {
-        "ext": ["prismnote"],
+        "ext": [
+          "prismnote"
+        ],
         "name": "FlowOra Project",
         "description": "FlowOra Project",
         "mimeType": "application/x-prismnote",
@@ -54,10 +58,26 @@
       }
     ],
     "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper",
+        "silent": true
+      },
       "nsis": {
         "installMode": "currentUser",
-        "installerIcon": "icons/icon.ico"
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "sidebarImage": "installer/sidebar.bmp",
+        "headerImage": "installer/header.bmp",
+        "uninstallerHeaderImage": "installer/header.bmp",
+        "languages": [
+          "English"
+        ],
+        "displayLanguageSelector": false,
+        "compression": "lzma"
       }
-    }
+    },
+    "publisher": "KiranKK1111",
+    "homepage": "https://github.com/KiranKK1111/flowora",
+    "licenseFile": "../LICENSE"
   }
 }
