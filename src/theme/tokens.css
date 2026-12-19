@@ -1,0 +1,188 @@
+/*
+ * FlowOra design tokens.
+ *
+ * The idea: one flow of light refracts into three hues — amber for Notes,
+ * aqua for Code, iris for Board. Surfaces stay neutral graphite / paper and
+ * the hue of the active experience (--hue) is the only colour that moves.
+ */
+
+:root {
+  --font-ui: 'Instrument Sans Variable', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'Cascadia Code', Consolas, monospace;
+  --font-serif: 'Literata Variable', Georgia, 'Times New Roman', serif;
+
+  /* Type scale: 13px desktop base, ~1.2 ratio. */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-lg: 15px;
+  --text-xl: 18px;
+  --text-2xl: 22px;
+
+  /* 4px spacing unit. */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+
+  /* Radius scale: controls, then panels, then dialogs. */
+  --r-xs: 5px;
+  --r-sm: 7px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --t-fast: 120ms;
+  --t-med: 180ms;
+  --t-slow: 240ms;
+
+  --titlebar-h: 44px;
+  --tabs-h: 38px;
+  --status-h: 26px;
+}
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Graphite surfaces — one hue, lightness steps only. */
+  --canvas: #15171c;
+  --panel: #191c22;
+  --sheet: #1d2027;
+  --raised: #242831;
+  --well: #121418;
+
+  --ink: #e8eaef;
+  --ink-2: #a9b0bd;
+  --ink-3: #747c8b;
+  --ink-4: #505766;
+
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.12);
+  --hover: rgba(255, 255, 255, 0.055);
+  --pressed: rgba(255, 255, 255, 0.09);
+  --scrim: rgba(8, 9, 12, 0.56);
+
+  /* The spectrum. */
+  --hue-notes: #f4b860;
+  --hue-code: #5cc8e8;
+  --hue-board: #a995ff;
+
+  --danger: #f2788a;
+  --success: #63d6a6;
+  --warning: #f4b860;
+
+  --shadow-pop: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 12px 32px -8px rgba(0, 0, 0, 0.6), 0 4px 10px -4px rgba(0, 0, 0, 0.4);
+  --shadow-float: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 6px 20px -6px rgba(0, 0, 0, 0.55);
+  --shadow-dialog: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 32px 80px -16px rgba(0, 0, 0, 0.7);
+
+  /* Editor syntax. */
+  --syn-keyword: #b7a6ff;
+  --syn-string: #86dcae;
+  --syn-number: #f4b860;
+  --syn-function: #6fcdee;
+  --syn-type: #ecd08d;
+  --syn-comment: #6c7484;
+  --syn-property: #a3b9ea;
+  --syn-operator: #b9c0cd;
+  --syn-tag: #f38fab;
+  --syn-attribute: #f0bb78;
+  --syn-constant: #f59f7c;
+  --syn-meta: #8f98a8;
+  --syn-link: #6fcdee;
+  --syn-invalid: #f2788a;
+
+  --editor-selection: rgba(124, 156, 255, 0.24);
+  --editor-active-line: rgba(255, 255, 255, 0.028);
+  --editor-match: rgba(244, 184, 96, 0.26);
+
+  /* Board canvas. */
+  --logo-tile: #272c36;
+  --logo-edge: rgba(255, 255, 255, 0.1);
+  --logo-node: #f3f4f7;
+  --logo-light: rgba(255, 255, 255, 0.85);
+
+  --board-bg: #17191e;
+  --board-dot: rgba(255, 255, 255, 0.11);
+  --board-ink: #e8eaef;
+  --board-surface: #1d2027;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --canvas: #eef0f3;
+  --panel: #f4f5f7;
+  --sheet: #ffffff;
+  --raised: #ffffff;
+  --well: #e9ecf0;
+
+  --ink: #1b1f27;
+  --ink-2: #4f5868;
+  --ink-3: #7b8494;
+  --ink-4: #a8afbb;
+
+  --line: rgba(22, 28, 40, 0.09);
+  --line-strong: rgba(22, 28, 40, 0.16);
+  --hover: rgba(22, 28, 40, 0.05);
+  --pressed: rgba(22, 28, 40, 0.085);
+  --scrim: rgba(30, 34, 44, 0.32);
+
+  --hue-notes: #b8730a;
+  --hue-code: #0b83b0;
+  --hue-board: #6a4bd8;
+
+  --danger: #cf3a55;
+  --success: #1c8a5c;
+  --warning: #b8730a;
+
+  --shadow-pop: 0 0 0 1px rgba(22, 28, 40, 0.08), 0 14px 34px -10px rgba(22, 28, 40, 0.22), 0 4px 10px -4px rgba(22, 28, 40, 0.1);
+  --shadow-float: 0 0 0 1px rgba(22, 28, 40, 0.07), 0 6px 18px -6px rgba(22, 28, 40, 0.16);
+  --shadow-dialog: 0 0 0 1px rgba(22, 28, 40, 0.08), 0 32px 80px -20px rgba(22, 28, 40, 0.35);
+
+  --syn-keyword: #6a4bd8;
+  --syn-string: #1c8558;
+  --syn-number: #b35c00;
+  --syn-function: #0b7ba6;
+  --syn-type: #8d6200;
+  --syn-comment: #8a93a3;
+  --syn-property: #3557a5;
+  --syn-operator: #4f5868;
+  --syn-tag: #c22f5a;
+  --syn-attribute: #a65a00;
+  --syn-constant: #c2410c;
+  --syn-meta: #6b7484;
+  --syn-link: #0b7ba6;
+  --syn-invalid: #cf3a55;
+
+  --editor-selection: rgba(74, 110, 224, 0.2);
+  --editor-active-line: rgba(22, 28, 40, 0.03);
+  --editor-match: rgba(214, 150, 30, 0.3);
+
+  --logo-tile: #ffffff;
+  --logo-edge: rgba(22, 28, 40, 0.12);
+  --logo-node: #1b1f27;
+  --logo-light: rgba(255, 255, 255, 0.9);
+
+  --board-bg: #f8f9fb;
+  --board-dot: rgba(22, 28, 40, 0.14);
+  --board-ink: #1b1f27;
+  --board-surface: #ffffff;
+}
+
+/* The active experience sets --hue for everything inside it. */
+:root,
+[data-mode='notes'] {
+  --hue: var(--hue-notes);
+}
+[data-mode='code'] {
+  --hue: var(--hue-code);
+}
+[data-mode='board'] {
+  --hue: var(--hue-board);
+}
