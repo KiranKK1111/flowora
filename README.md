@@ -2,13 +2,49 @@
 
 A lightweight Windows desktop workspace that combines a notepad, a language-aware code editor and a diagramming board.
 
-- **Notes**: Markdown and plain text in a writing layout, with formatting tools and a live preview.
+![A software architecture diagram on the FlowOra board, with the component library beside it](docs/screenshots/board.png)
+
+- **Notes**: Markdown and plain text with formatting tools, line numbers and a live preview.
 - **Code**: syntax highlighting for 50+ languages, detected from the file name, with folding, find and replace, bracket pairing and per-file encoding and line endings.
 - **Board**: an infinite canvas with shapes, connectors that stay attached, freehand drawing, sticky notes, components, ten templates, and PNG, SVG and PDF export.
 
-Ordinary files stay ordinary files. A whole workspace can be saved as a `.prismnote` project.
+Ordinary files stay ordinary files. A whole workspace can be saved as a `.prismnote` project, and unsaved work is kept as drafts so nothing is lost.
 
 Built with Tauri 2, React, TypeScript and CodeMirror 6. Everything works offline.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/code.png" alt="A TypeScript file open in the code editor">
+      <b>Code.</b> The language is picked up from the file name, and every file type has its own icon in the tabs and sidebar.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/notes.png" alt="A Markdown note with its live preview, in the light theme">
+      <b>Notes.</b> Write Markdown on the left and read it on the right. Shown here in the light theme.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/split.png" alt="Python code beside a board that explains binary search">
+      <b>Side by side.</b> Keep a file and the board that explains it in view together. Selected code can be sent to the board as a highlighted card.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/styling.png" alt="A flowchart with one shape selected and the style panel open">
+      <b>Styling.</b> Select anything to change its colours, line style and text. Connectors follow their shapes when you move them.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/templates.png" alt="The template gallery with ten diagram templates">
+      <b>Templates.</b> Ten starting points, from flowcharts to microservice architectures. Everything in them stays editable.
+    </td>
+    <td width="50%" valign="top">
+      <b>Download.</b> Every commit is built on GitHub: open the latest run under <a href="https://github.com/KiranKK1111/flowora/actions">Actions</a> and download the <code>FlowOra-windows</code> artifact. Tagged versions also appear on the <a href="https://github.com/KiranKK1111/flowora/releases">Releases</a> page.
+    </td>
+  </tr>
+</table>
 
 ## Requirements
 
